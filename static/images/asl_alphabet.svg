@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400">
+  <!-- Background -->
+  <rect width="1000" height="400" fill="#212529" />
+  
+  <!-- Title -->
+  <text x="500" y="40" font-family="Arial, sans-serif" font-size="30" fill="#ffffff" text-anchor="middle" font-weight="bold">ASL Alphabet Reference</text>
+  
+  <!-- ASL Alphabet Grid -->
+  <!-- Row 1: A-J -->
+  <g transform="translate(50, 80)">
+    <!-- Letter A -->
+    <g transform="translate(0, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">A</text>
+      <path d="M40,65 C35,60 25,40 30,25 C35,15 45,15 45,25 C45,35 40,60 40,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M30,65 C25,60 20,40 20,30 C20,20 28,15 35,25" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter B -->
+    <g transform="translate(100, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">B</text>
+      <path d="M30,25 L30,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M40,25 L40,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M50,25 L50,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M25,65 L55,65 L55,25 L25,25 Z" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter C -->
+    <g transform="translate(200, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">C</text>
+      <path d="M55,50 C55,60 45,70 35,70 C25,70 15,60 15,50 C15,40 25,30 35,30 C45,30 55,40 55,50" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter D -->
+    <g transform="translate(300, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">D</text>
+      <path d="M30,25 L30,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M40,25 L40,45" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M50,30 C55,35 55,45 50,50 C45,55 35,55 30,50" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter E -->
+    <g transform="translate(400, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">E</text>
+      <path d="M30,30 L30,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M30,30 L50,30" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M30,45 L45,45" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M30,65 L50,65" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter F -->
+    <g transform="translate(500, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">F</text>
+      <path d="M35,25 L35,55" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M25,35 L45,35" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M45,25 C55,30 55,50 45,55" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter G -->
+    <g transform="translate(600, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">G</text>
+      <path d="M50,25 L40,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M30,45 L50,45" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter H -->
+    <g transform="translate(700, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">H</text>
+      <path d="M30,25 L30,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M50,25 L50,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M30,45 L50,45" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter I -->
+    <g transform="translate(800, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">I</text>
+      <path d="M40,25 L40,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M30,25 L50,25" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M30,65 L50,65" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter J -->
+    <g transform="translate(900, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">J</text>
+      <path d="M50,25 L50,55 C50,65 40,70 30,65" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+  </g>
+  
+  <!-- Row 2: K-T -->
+  <g transform="translate(50, 170)">
+    <!-- Letter K -->
+    <g transform="translate(0, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">K</text>
+      <path d="M30,25 L30,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M30,45 L50,25" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M30,45 L50,65" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter L -->
+    <g transform="translate(100, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">L</text>
+      <path d="M30,25 L30,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M30,65 L50,65" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter M -->
+    <g transform="translate(200, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">M</text>
+      <path d="M20,25 L20,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M40,25 L40,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M60,25 L60,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M20,25 L60,25" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter N -->
+    <g transform="translate(300, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">N</text>
+      <path d="M25,25 L25,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M55,25 L55,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M25,25 L55,65" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter O -->
+    <g transform="translate(400, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">O</text>
+      <circle cx="40" cy="45" r="20" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter P -->
+    <g transform="translate(500, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">P</text>
+      <path d="M30,25 L30,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M30,25 L50,25" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M50,25 C60,30 60,40 50,45 C40,50 30,45 30,45" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter Q -->
+    <g transform="translate(600, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">Q</text>
+      <circle cx="40" cy="40" r="20" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M55,55 L65,65" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter R -->
+    <g transform="translate(700, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">R</text>
+      <path d="M30,25 L30,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M30,25 L45,25" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M45,25 C55,30 55,40 45,45" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M35,45 L50,65" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter S -->
+    <g transform="translate(800, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">S</text>
+      <path d="M30,30 C25,35 30,40 40,40 C50,40 55,45 50,50 C45,55 35,55 30,50" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter T -->
+    <g transform="translate(900, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">T</text>
+      <path d="M25,25 L55,25" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M40,25 L40,65" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+  </g>
+  
+  <!-- Row 3: U-Z + Space + Delete -->
+  <g transform="translate(50, 260)">
+    <!-- Letter U -->
+    <g transform="translate(0, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">U</text>
+      <path d="M30,25 L30,55 C30,65 40,70 50,65 C55,60 55,45 55,25" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter V -->
+    <g transform="translate(100, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">V</text>
+      <path d="M30,25 L30,45 L40,65 L50,45 L50,25" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter W -->
+    <g transform="translate(200, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">W</text>
+      <path d="M20,25 L20,45 L30,60 L40,45 L50,60 L60,45 L60,25" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter X -->
+    <g transform="translate(300, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">X</text>
+      <path d="M25,25 L55,65" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M55,25 L25,65" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter Y -->
+    <g transform="translate(400, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">Y</text>
+      <path d="M25,25 L40,45" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M55,25 L40,45 L40,65" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Letter Z -->
+    <g transform="translate(500, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="48" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">Z</text>
+      <path d="M25,25 L55,25 L25,65 L55,65" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Space -->
+    <g transform="translate(600, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="40" font-family="Arial, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">SPACE</text>
+      <rect x="20" y="50" width="40" height="10" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+    
+    <!-- Delete -->
+    <g transform="translate(700, 0)">
+      <circle cx="40" cy="40" r="35" fill="#343a40" stroke="#6c757d" stroke-width="2" />
+      <text x="40" y="40" font-family="Arial, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">DELETE</text>
+      <path d="M20,50 L35,50 L45,60 L60,50 L60,30 L20,30 Z" fill="none" stroke="#ffffff" stroke-width="2" />
+      <path d="M30,40 L50,40" fill="none" stroke="#ffffff" stroke-width="2" />
+    </g>
+  </g>
+  
+  <!-- Footer message -->
+  <text x="500" y="380" font-family="Arial, sans-serif" font-size="16" fill="#6c757d" text-anchor="middle">
+    Practice these signs to improve detection accuracy
+  </text>
+</svg>

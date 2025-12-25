@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block title %}About SignSpeak{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card mb-5">
+                <div class="card-body">
+                    <h1 class="mb-4">About SignSpeak</h1>
+                    <p class="lead">SignSpeak is a real-time American Sign Language (ASL) detection system using computer vision and machine learning.</p>
+                    
+                    <h2 class="mt-4">How It Works</h2>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h4 class="card-title"><i class="bi bi-1-circle-fill me-2 text-primary"></i>Hand Detection</h4>
+                                    <p class="card-text">We use computer vision to identify and track hands in video or still images with MediaPipe's hand detection model.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h4 class="card-title"><i class="bi bi-2-circle-fill me-2 text-primary"></i>Landmark Extraction</h4>
+                                    <p class="card-text">Once hands are detected, we extract the precise positions of 21 key landmarks on each hand for detailed analysis.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h4 class="card-title"><i class="bi bi-3-circle-fill me-2 text-primary"></i>Sign Classification</h4>
+                                    <p class="card-text">Our custom-trained model analyzes the hand landmark patterns to recognize ASL signs and letters with high accuracy.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h4 class="card-title"><i class="bi bi-4-circle-fill me-2 text-primary"></i>Phrase Recognition</h4>
+                                    <p class="card-text">Beyond individual letters, we can recognize common ASL phrases and expressions for more natural communication.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2 class="mt-4">Features</h2>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item">
+                            <i class="bi bi-camera-video text-success me-2"></i>
+                            <strong>Real-time Detection</strong> - Process live webcam feed for immediate sign language translation
+                        </li>
+                        <li class="list-group-item">
+                            <i class="bi bi-image text-success me-2"></i>
+                            <strong>Image Upload</strong> - Analyze uploaded images containing ASL signs
+                        </li>
+                        <li class="list-group-item">
+                            <i class="bi bi-translate text-success me-2"></i>
+                            <strong>Common Phrases</strong> - Recognition of frequently used ASL phrases
+                        </li>
+                        <li class="list-group-item">
+                            <i class="bi bi-keyboard text-success me-2"></i>
+                            <strong>Sentence Builder</strong> - Construct meaningful sentences from detected signs
+                        </li>
+                        <li class="list-group-item">
+                            <i class="bi bi-lightning-charge text-success me-2"></i>
+                            <strong>Fast Performance</strong> - Optimized for speed with minimal latency
+                        </li>
+                    </ul>
+                    
+                    <h2 class="mt-4">Technology Stack</h2>
+                    <div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Computer Vision</h5>
+                                    <p class="card-text">OpenCV & MediaPipe</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Deep Learning</h5>
+                                    <p class="card-text">TensorFlow</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Web Framework</h5>
+                                    <p class="card-text">Flask</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mb-5">
+                <h3>Ready to try it out?</h3>
+                <div class="mt-4">
+                    <a href="/" class="btn btn-primary mx-2">
+                        <i class="bi bi-house-door me-2"></i>Go to Home
+                    </a>
+                    <a href="/phrases" class="btn btn-outline-primary mx-2">
+                        <i class="bi bi-translate me-2"></i>Explore Phrases
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

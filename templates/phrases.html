@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block title %}Common ASL Phrases - SignSpeak{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4 px-4">
+    <div class="row align-items-start">
+        <!-- Left side - Camera and Results -->
+        <div class="col-md-5 sticky-top" style="top: 1rem; z-index: 1000;">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h3 class="card-title mb-0">Sign Detection</h3>
+                </div>
+                <div class="card-body">
+                    <div class="webcam-container mb-3">
+                        <div class="position-relative">
+                            <video id="webcam" class="img-fluid rounded" autoplay playsinline></video>
+                            <canvas id="canvas" class="position-absolute top-0 start-0 w-100 h-100 d-none"></canvas>
+                        </div>
+                        
+                        <div class="d-flex gap-2 mt-3">
+                            <button id="camera-toggle" class="btn btn-primary flex-grow-1">
+                                <i class="bi bi-camera-video"></i> Start Camera
+                            </button>
+                            <button id="capture-toggle" class="btn btn-success flex-grow-1" disabled>
+                                <i class="bi bi-record-circle"></i> Start Detection
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Results Card-->
+                    <div class="detection-card mt-3">
+                        <div class="detected-phrase-container bg-light p-3 rounded text-center">
+                            <h4 class="mb-3">Detected Phrase:</h4>
+                            <div id="phrase-result" class="display-1 text-success fw-bold mb-2">-</div>
+                            <div class="progress my-3" style="height: 8px;">
+                                <div id="progress-bar" class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
+                            </div>
+                            <div class="alert alert-info py-2 mb-0" id="status-message">
+                                Turn on your camera and start detection to practice signs.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right side - Phrases Gallery -->
+        <div class="col-md-7">
+            <h1 class="mb-3">ASL Phrases</h1>
+            <p class="lead mb-4">Practice these common phrases using number hand signs (1-10).</p>
+            
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                {% for phrase in phrases %}
+                <div class="col">
+                    <div class="card h-100 hover-shadow border-0 shadow-sm">
+                        <img src="{{ phrase.image_path }}" class="card-img-top phrase-image" alt="{{ phrase.name }} sign">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-primary">{{ phrase.name }}</h5>
+                            <div class="badge bg-secondary mb-2">Number {{ loop.index }} sign</div>
+                            <p class="small text-muted d-none d-lg-block">{{ phrase.description|truncate(60) }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.hover-shadow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    transition: all 0.3s ease;
+}
+
+.phrase-image {
+    height: 180px;
+    object-fit: cover;
+    background-color: #f8f9fa;
+}
+
+.detected-phrase-container {
+    border-left: 5px solid var(--bs-primary);
+}
+
+@media (max-width: 768px) {
+    .sticky-top {
+        position: relative;
+        top: 0 !important;
+        margin-bottom: 2rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/webcam.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize webcam elements
+    const videoElement = document.getElementById('webcam');
+    const canvasElement = document.getElementById('canvas');
+    const cameraButton = document.getElementById('camera-toggle');
+    const captureButton = document.getElementById('capture-toggle');
+    
+    // Create webcam manager instance
+    const webcamManager = new WebcamManager(
+        videoElement,
+        canvasElement,
+        cameraButton,
+        captureButton
+    );
+    
+    // Custom handler for prediction results
+    webcamManager.handlePredictionResult = function(data) {
+        const phraseElement = document.getElementById('phrase-result');
+        const progressBar = document.getElementById('progress-bar');
+        
+        if (data.error) {
+            this.updateStatus(`Error: ${data.error}`, 'danger');
+            phraseElement.textContent = '-';
+            progressBar.style.width = '0%';
+            return;
+        }
+        
+        // Check if we detected a phrase
+        if (data.phrase) {
+            phraseElement.textContent = data.phrase.name;
+            
+            // Update progress based on confidence
+            const progress = 100; // Full progress for phrase detection
+            progressBar.style.width = `${progress}%`;
+            
+            // Show phrase message
+            this.updateStatus(`Detected phrase: "${data.phrase.name}"`, 'success');
+            
+            // Add success animation
+            phraseElement.classList.add('text-success');
+            setTimeout(() => {
+                phraseElement.classList.remove('text-success');
+            }, 1500);
+        } else if (data.prediction) {
+            // We have a sign but no phrase match
+            phraseElement.textContent = '-';
+            
+            // Update progress based on confidence
+            const progress = Math.min(data.confidence * 100, 100);
+            progressBar.style.width = `${progress}%`;
+            
+            // Show appropriate message for sign only
+            this.updateStatus(`Try another hand sign for a phrase match`, 'info');
+        } else {
+            phraseElement.textContent = '-';
+            progressBar.style.width = '0%';
+            this.updateStatus(data.message || 'No hand gesture detected', 'warning');
+        }
+    };
+    
+    // Connect update status function
+    webcamManager.updateStatus = function(message, type = 'info') {
+        const statusElement = document.getElementById('status-message');
+        statusElement.className = `alert alert-${type}`;
+        statusElement.textContent = message;
+    };
+});
+</script>
+{% endblock %}

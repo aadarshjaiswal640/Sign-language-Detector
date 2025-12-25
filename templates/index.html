@@ -1,0 +1,323 @@
+{% extends 'base.html' %}
+
+{% block title %}SignSpeak - ASL Detection{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="text-center mb-5">
+                <h1 class="display-4 mb-3">SignSpeak</h1>
+                <p class="lead">Real-time American Sign Language detection using computer vision and machine learning.</p>
+            </div>
+            
+            <div class="row mb-4">
+                <!-- First column: Webcam -->
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h3 class="card-title mb-0">
+                                <i class="bi bi-camera-video me-2"></i>Real-time Detection
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="webcam-container mb-3">
+                                <video id="webcam" autoplay playsinline class="img-fluid"></video>
+                                <canvas id="canvas" class="position-absolute top-0 start-0 w-100 h-100 d-none"></canvas>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <button id="camera-toggle" class="btn btn-primary">
+                                    <i class="bi bi-camera-video me-1"></i> Start Camera
+                                </button>
+                                <button id="capture-toggle" class="btn btn-success" disabled>
+                                    <i class="bi bi-record-circle me-1"></i> Start Detection
+                                </button>
+                            </div>
+                            <div id="webcam-status" class="alert alert-info mt-2">
+                                Click "Start Camera" to begin!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Second column: Detection Results -->
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-success text-white">
+                            <h3 class="card-title mb-0">
+                                <i class="bi bi-hand-index-thumb me-2"></i>Detection Results
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="sentence-display mb-3" id="sentence-display">
+                                        Your detected signs will appear here
+                                    </div>
+                                    <div class="d-flex justify-content-end mb-3">
+                                        <button id="clear-sentence" class="btn btn-outline-secondary btn-sm">
+                                            <i class="bi bi-eraser me-1"></i> Clear
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <div id="prediction-result" class="prediction-result display-4 mb-2">-</div>
+                                    <div id="confidence-text" class="mb-2">Confidence: 0%</div>
+                                    <div class="progress">
+                                        <div id="confidence-bar" class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
+                                    </div>
+                                    <div id="detection-message" class="mt-3">
+                                        No sign detected yet
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Upload Image section - moved to bottom -->
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white">
+                    <h3 class="card-title mb-0">
+                        <i class="bi bi-upload me-2"></i>Upload Image
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <form id="upload-form" action="/api/predict" method="post" enctype="multipart/form-data">
+                                <div class="upload-area mb-3" id="drop-area">
+                                    <i class="bi bi-cloud-arrow-up display-4 mb-2"></i>
+                                    <p>Drag & drop an image or click to browse</p>
+                                    <input type="file" name="image" id="file-input" class="d-none" accept="image/*">
+                                    <button type="button" id="browse-button" class="btn btn-outline-info mt-2">Browse Files</button>
+                                </div>
+                                <div id="preview-container" class="text-center mb-3 d-none">
+                                    <img id="preview-image" class="img-fluid mb-2 rounded" src="" alt="Preview">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <button type="submit" class="btn btn-primary">Analyze</button>
+                                        <button type="button" id="clear-button" class="btn btn-outline-secondary">Clear</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-md-4">
+                            <div id="upload-status" class="alert alert-info">
+                                Upload an image containing an ASL sign to analyze.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <h3>Try Our Common Phrases</h3>
+                <p>Learn and practice common ASL phrases with our interactive detection system.</p>
+                <a href="/phrases" class="btn btn-lg btn-outline-primary">
+                    <i class="bi bi-translate me-2"></i>Explore Common Phrases
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/webcam.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize webcam manager
+    const videoElement = document.getElementById('webcam');
+    const canvasElement = document.getElementById('canvas');
+    const cameraButton = document.getElementById('camera-toggle');
+    const captureButton = document.getElementById('capture-toggle');
+    const webcamManager = new WebcamManager(
+        videoElement, 
+        canvasElement, 
+        cameraButton, 
+        captureButton
+    );
+    
+    // Set up image upload functionality
+    const dropArea = document.getElementById('drop-area');
+    const fileInput = document.getElementById('file-input');
+    const browseButton = document.getElementById('browse-button');
+    const previewContainer = document.getElementById('preview-container');
+    const previewImage = document.getElementById('preview-image');
+    const clearButton = document.getElementById('clear-button');
+    const uploadForm = document.getElementById('upload-form');
+    const uploadStatus = document.getElementById('upload-status');
+    
+    // Sentence builder functionality
+    const sentenceDisplay = document.getElementById('sentence-display');
+    const clearSentenceButton = document.getElementById('clear-sentence');
+    
+    // Browse button click
+    browseButton.addEventListener('click', function() {
+        fileInput.click();
+    });
+    
+    // File input change
+    fileInput.addEventListener('change', function() {
+        handleFile(this.files[0]);
+    });
+    
+    // Drag and drop events
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        dropArea.addEventListener(eventName, preventDefaults, false);
+    });
+    
+    function preventDefaults(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    
+    ['dragenter', 'dragover'].forEach(eventName => {
+        dropArea.addEventListener(eventName, function() {
+            dropArea.classList.add('dragover');
+        }, false);
+    });
+    
+    ['dragleave', 'drop'].forEach(eventName => {
+        dropArea.addEventListener(eventName, function() {
+            dropArea.classList.remove('dragover');
+        }, false);
+    });
+    
+    dropArea.addEventListener('drop', function(e) {
+        const file = e.dataTransfer.files[0];
+        handleFile(file);
+    }, false);
+    
+    function handleFile(file) {
+        if (!file) return;
+        
+        // Check if file is an image
+        if (!file.type.match('image.*')) {
+            uploadStatus.className = 'alert alert-danger mt-2';
+            uploadStatus.textContent = 'Please select an image file.';
+            return;
+        }
+        
+        // Create a preview
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            previewImage.src = e.target.result;
+            previewContainer.classList.remove('d-none');
+            dropArea.classList.add('d-none');
+            uploadStatus.className = 'alert alert-info mt-2';
+            uploadStatus.textContent = 'Image ready for analysis. Click "Analyze" to detect sign.';
+        };
+        reader.readAsDataURL(file);
+    }
+    
+    // Clear button click
+    clearButton.addEventListener('click', function() {
+        fileInput.value = '';
+        previewContainer.classList.add('d-none');
+        dropArea.classList.remove('d-none');
+        uploadStatus.className = 'alert alert-info mt-2';
+        uploadStatus.textContent = 'Upload an image containing an ASL sign to analyze.';
+    });
+    
+    // Form submission
+    uploadForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        uploadStatus.className = 'alert alert-info mt-2';
+        uploadStatus.textContent = 'Analyzing image...';
+        
+        const formData = new FormData(this);
+        
+        fetch(this.action, {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            showPredictionResults(data);
+            
+            if (data.error) {
+                uploadStatus.className = 'alert alert-danger mt-2';
+                uploadStatus.textContent = data.error;
+            } else if (!data.prediction) {
+                uploadStatus.className = 'alert alert-warning mt-2';
+                uploadStatus.textContent = data.message || 'No hand gesture detected in the image.';
+            } else {
+                uploadStatus.className = 'alert alert-success mt-2';
+                uploadStatus.textContent = data.message;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            uploadStatus.className = 'alert alert-danger mt-2';
+            uploadStatus.textContent = 'An error occurred during analysis. Please try again.';
+        });
+    });
+    
+    // Clear sentence button
+    clearSentenceButton.addEventListener('click', function() {
+        sentenceDisplay.textContent = 'Your detected signs will appear here';
+    });
+    
+    // Common function to display prediction results
+    function showPredictionResults(data) {
+        const predictionResult = document.getElementById('prediction-result');
+        const confidenceText = document.getElementById('confidence-text');
+        const confidenceBar = document.getElementById('confidence-bar');
+        const detectionMessage = document.getElementById('detection-message');
+        
+        if (data.error || !data.prediction) {
+            predictionResult.textContent = '-';
+            confidenceText.textContent = 'Confidence: 0%';
+            confidenceBar.style.width = '0%';
+            detectionMessage.textContent = data.message || 'No sign detected';
+            return;
+        }
+        
+        // Display prediction
+        predictionResult.textContent = data.prediction;
+        predictionResult.classList.add('detection-success');
+        setTimeout(() => {
+            predictionResult.classList.remove('detection-success');
+        }, 500);
+        
+        // Display confidence
+        const confidencePercentage = (data.confidence * 100).toFixed(1);
+        confidenceText.textContent = `Confidence: ${confidencePercentage}%`;
+        confidenceBar.style.width = `${confidencePercentage}%`;
+        
+        // Set bar color based on confidence level
+        if (data.confidence > 0.8) {
+            confidenceBar.className = 'progress-bar bg-success';
+        } else if (data.confidence > 0.6) {
+            confidenceBar.className = 'progress-bar bg-info';
+        } else {
+            confidenceBar.className = 'progress-bar bg-warning';
+        }
+        
+        // Display message
+        detectionMessage.textContent = data.message;
+        
+        // Don't show phrases on the main detection page, only signs
+        
+        // Add to sentence
+        if (sentenceDisplay.textContent === 'Your detected signs will appear here') {
+            sentenceDisplay.textContent = '';
+        }
+        
+        // Always add the sign to the sentence, never the phrase
+        sentenceDisplay.textContent += data.prediction + ' ';
+    }
+    
+    // Connect the webcam manager to our UI
+    webcamManager.handlePredictionResult = showPredictionResults;
+    webcamManager.updateStatus = function(message, type = 'info') {
+        const statusElement = document.getElementById('webcam-status');
+        statusElement.className = `alert alert-${type} mt-2`;
+        statusElement.textContent = message;
+    };
+});
+</script>
+{% endblock %}
